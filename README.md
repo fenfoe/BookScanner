@@ -25,10 +25,11 @@ page numbers.
 ## Setup
 
 ```bash
+python3.12 -m venv venv
+source venv/bin/activate
 pip install -r requirements.txt
 # Tesseract OCR binary must also be installed:
 #   Ubuntu/Debian: sudo apt install tesseract-ocr
-#   macOS:         brew install tesseract
 ```
 
 ### Non-English text (e.g. French)
@@ -37,10 +38,7 @@ Install the language's Tesseract data pack, then pass `--lang` to whichever
 pipeline script you use:
 
 ```bash
-# Ubuntu/Debian
 sudo apt install tesseract-ocr-fra
-# macOS
-brew install tesseract-lang
 
 python src/photo_pipeline.py photos/ --workdir output/ --lang fra
 # or
@@ -63,7 +61,6 @@ Requires poppler's `pdftoppm` on the system (separate from the Python
 packages in requirements.txt):
 ```bash
 sudo apt install poppler-utils   # Ubuntu/Debian
-brew install poppler             # macOS
 ```
 
 - Each PDF page is rasterized to a PNG at 300 DPI (`--dpi` to change) and
